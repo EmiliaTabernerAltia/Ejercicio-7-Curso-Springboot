@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: cliente-agencia
+  cloud:
+    config:
+      uri: http://localhost:8888
