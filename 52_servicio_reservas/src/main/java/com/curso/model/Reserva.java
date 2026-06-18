@@ -1,0 +1,31 @@
+package com.curso.model;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "reservas")
+public class Reserva {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int idReserva;
+    private String nombreCliente;
+    private String dni;
+    private int idHotel;
+    private int idVuelo;
+
+    public int getIdReserva() { return idReserva; }
+    public void setIdReserva(int idReserva) { this.idReserva = idReserva; }
+
+    public String getNombreCliente() { return nombreCliente; }
+    public void setNombreCliente(String nombreCliente) { this.nombreCliente = nombreCliente; }
+
+    public String getDni() { return dni; }
+    public void setDni(String dni) { this.dni = dni; }
+
+    public int getIdHotel() { return idHotel; }
+    public void setIdHotel(int idHotel) { this.idHotel = idHotel; }
+
+    public int getIdVuelo() { return idVuelo; }
+    public void setIdVuelo(int idVuelo) { this.idVuelo = idVuelo; }
+}

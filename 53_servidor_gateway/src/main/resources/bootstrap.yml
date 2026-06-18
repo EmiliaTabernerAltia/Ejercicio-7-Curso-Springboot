@@ -1,0 +1,45 @@
+spring:
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "Authorization, Content-Type, On-Behalf-Of, AllowedHeaders"
+      routes:
+        - id: servHoteles
+          uri: lb://servicio-hoteles
+          predicates:
+            - Path=/shoteles/**
+          filters:
+            - RewritePath=/shoteles/(.*), /$\1
+
+        - id: servVuelos
+          uri: lb://servicio-vuelos
+          predicates:
+            - Path=/svuelos/**
+          filters:
+            - RewritePath=/svuelos/(.*), /$\1
+
+        - id: servReservas
+          uri: lb://servicio-reservas
+          predicates:
+            - Path=/sreservas/**
+          filters:
+            - RewritePath=/sreservas/(.*), /$\1
+
+server:
+  port: 9000
+
+eureka:
+  client:
+    register-with-eureka: false
+    service-url:
+      defaultZone: http://eureka:8761/eureka
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
