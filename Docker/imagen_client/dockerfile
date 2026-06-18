@@ -1,0 +1,4 @@
+FROM eclipse-temurin:17
+ADD servicioClient.jar servicioClient.jar
+EXPOSE 8080
+ENTRYPOINT ["java","-jar","/servicioClient.jar"]

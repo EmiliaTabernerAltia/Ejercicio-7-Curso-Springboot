@@ -1,0 +1,4 @@
+FROM eclipse-temurin:17
+ADD servicio-reservas.jar servicio-reservas.jar
+EXPOSE 8083
+ENTRYPOINT ["java","-jar","/servicio-reservas.jar"]

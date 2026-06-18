@@ -1,0 +1,4 @@
+FROM eclipse-temurin:17
+ADD servicio-vuelos.jar servicio-vuelos.jar
+EXPOSE 8082
+ENTRYPOINT ["java","-jar","/servicio-vuelos.jar"]

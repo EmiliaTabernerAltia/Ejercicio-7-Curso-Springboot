@@ -1,0 +1,4 @@
+FROM eclipse-temurin:17
+ADD servicio-hoteles.jar servicio-hoteles.jar
+EXPOSE 8081
+ENTRYPOINT ["java","-jar","/servicio-hoteles.jar"]
